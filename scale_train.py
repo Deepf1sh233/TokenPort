@@ -398,7 +398,8 @@ def main():
         record({"event": "final", "val_loss": val, "val_ppl": math.exp(val),
                 "domain_loss": domain, "domain_ppl": math.exp(domain),
                 "elapsed_sec": elapsed, "tokens_per_sec": args.train_tokens / elapsed,
-                "peak_gpu_memory_bytes": torch.cuda.max_memory_allocated(device),
+                "peak_gpu_memory_bytes": (torch.cuda.max_memory_allocated(device)
+                                          if device.type == "cuda" and torch.cuda.is_available() else 0),
                 "cpu_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024})
         if args.qa_file:
             qa = evaluate_qa(model, args.qa_file, device)

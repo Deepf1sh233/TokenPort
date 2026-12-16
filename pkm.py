@@ -33,6 +33,8 @@ class ProductKeyMemory(nn.Module):
         self.last_indices = None
         self.random_replace = False
         self.sparse_offload = sparse_offload
+        if sparse_offload:
+            self.values.requires_grad_(False)
         self.scale_mode = scale_mode
         self.last_selected = None
         self.last_selected_indices = None
